@@ -1,0 +1,61 @@
+{
+  "instruments": {
+    "stocks": [
+      "SPY", "QQQ", "AAPL", "MSFT", "NVDA",
+      "GOOGL", "AMZN", "TSLA", "META", "NFLX"
+    ],
+    "options_underlyings": ["SPY", "QQQ", "AAPL", "MSFT", "NVDA"]
+  },
+
+  "intraday": {
+    "timeframe": "5Min",
+    "ema_fast": 9, "ema_slow": 21,
+    "rsi_period": 14, "rsi_min": 45, "rsi_max": 65,
+    "stop_loss_pct": 0.015,
+    "take_profit_pct": 0.03,
+    "squareoff_time": "15:50",
+    "use_options": true,
+    "option_expiry_days": 1
+  },
+
+  "swing": {
+    "timeframe": "1Day",
+    "ema_fast": 20, "ema_slow": 50,
+    "rsi_period": 14, "rsi_min": 40, "rsi_max": 60,
+    "stop_loss_pct": 0.04,
+    "take_profit_pct": 0.08,
+    "use_options": false
+  },
+
+  "strategies": {
+    "ema":        { "fast": 9,  "slow": 21, "rsi_period": 14, "rsi_min": 45, "rsi_max": 65 },
+    "bb_squeeze": { "period": 20, "std_dev": 2.0, "squeeze_threshold": 0.015 },
+    "macd":       { "fast": 12, "slow": 26, "signal": 9 },
+    "supertrend": { "period": 10, "multiplier": 3.0 },
+    "vwap":       { "deviation_threshold": 0.012 },
+    "rsi_div":    { "rsi_period": 14, "lookback": 5, "oversold": 30, "overbought": 70 }
+  },
+
+  "ensemble": {
+    "min_votes": 3,
+    "weights": { "ema": 1, "bb_squeeze": 1, "macd": 1, "supertrend": 2, "vwap": 1, "rsi_div": 1 }
+  },
+
+  "risk": {
+    "max_capital_per_trade_pct": 0.05,
+    "max_daily_loss_pct": 0.02,
+    "max_open_positions": 5,
+    "trailing_stop": true,
+    "trailing_stop_pct": 0.01
+  },
+
+  "sentiment": {
+    "enabled": true,
+    "model": "llama-3.3-70b-versatile",
+    "lookback_minutes": 30,
+    "block_on": ["BEARISH"],
+    "use_fear_greed": true,
+    "fear_greed_block_below": 20,
+    "use_lunarcrush": false
+  }
+}
